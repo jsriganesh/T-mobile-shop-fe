@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
+import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from "react-native";
 import Stepper from "@/components/Stepper";
 import FormField from "@/components/FormField";
 import {
@@ -9,6 +9,7 @@ import {
 import { COLORS } from "@/constants/colors";
 import DropdownField from "@/components/DropdownField";
 import { IdProofTypes } from "@/constants/common";
+import ImageUpload from '@/components/ImageUpload';
 
 export default function NewTransaction() {
   const [currentStep, setCurrentStep] = useState(0);
@@ -32,105 +33,126 @@ export default function NewTransaction() {
 
   return (
     <View style={styles.container}>
+      {/* Stepper */}
       <Stepper steps={steps} currentStep={currentStep} />
-      <View style={styles.formContainer}>
-        {currentStep === 0 && (
-          <>
-            <FormField
-              label={transactionFormConfig.customerDetails.customerName.label}
-              value={formData.customerName || ""}
-              onChangeText={(text) =>
-                setFormData({ ...formData, customerName: text })
-              }
-              required={
-                transactionFormConfig.customerDetails.customerName.required
-              }
-              inputType={
-                transactionFormConfig.customerDetails.customerName
-                  .type as TransactionFormConfigProp["type"]
-              }
-            />
-            <FormField
-              label={transactionFormConfig.customerDetails.mobileNumber.label}
-              value={formData.mobileNumber || ""}
-              onChangeText={(text) =>
-                setFormData({ ...formData, mobileNumber: text })
-              }
-              required={
-                transactionFormConfig.customerDetails.mobileNumber.required
-              }
-              inputType={
-                transactionFormConfig.customerDetails.mobileNumber
-                  .type as TransactionFormConfigProp["type"]
-              }
-            />
-            <FormField
-              label={transactionFormConfig.customerDetails.address.label}
-              value={formData.address || ""}
-              onChangeText={(text) =>
-                setFormData({ ...formData, address: text })
-              }
-              required={transactionFormConfig.customerDetails.address.required}
-              inputType={
-                transactionFormConfig.customerDetails.address
-                  .type as TransactionFormConfigProp["type"]
-              }
-            />
 
-            <DropdownField
-              label={transactionFormConfig.customerDetails.idProofType.label}
-              options={IdProofTypes}
-              value={formData.idProofType || ""}
-              onValueChange={(value) =>
-                setFormData({ ...formData, idProofType: value })
-              }
-              required={
-                transactionFormConfig.customerDetails.idProofType.required
-              }
-            />
-            {formData.idProofType === "Other" && (
+      {/* Scrollable Form Content */}
+      <ScrollView style={styles.scrollContainer} contentContainerStyle={styles.scrollContent}>
+        <View style={styles.formContainer}>
+          {currentStep === 0 && (
+            <>
               <FormField
-                label="Other ID Proof Type"
-                value={formData.otherIdProofType || ""}
+                label={transactionFormConfig.customerDetails.customerName.label}
+                value={formData.customerName || ""}
                 onChangeText={(text) =>
-                  setFormData({ ...formData, otherIdProofType: text })
+                  setFormData({ ...formData, customerName: text })
                 }
-                required={true}
+                required={
+                  transactionFormConfig.customerDetails.customerName.required
+                }
+                inputType={
+                  transactionFormConfig.customerDetails.customerName
+                    .type as TransactionFormConfigProp["type"]
+                }
               />
-            )}
+              <FormField
+                label={transactionFormConfig.customerDetails.mobileNumber.label}
+                value={formData.mobileNumber || ""}
+                onChangeText={(text) =>
+                  setFormData({ ...formData, mobileNumber: text })
+                }
+                required={
+                  transactionFormConfig.customerDetails.mobileNumber.required
+                }
+                inputType={
+                  transactionFormConfig.customerDetails.mobileNumber
+                    .type as TransactionFormConfigProp["type"]
+                }
+              />
+              <FormField
+                label={transactionFormConfig.customerDetails.address.label}
+                value={formData.address || ""}
+                onChangeText={(text) =>
+                  setFormData({ ...formData, address: text })
+                }
+                required={
+                  transactionFormConfig.customerDetails.address.required
+                }
+                inputType={
+                  transactionFormConfig.customerDetails.address
+                    .type as TransactionFormConfigProp["type"]
+                }
+              />
 
-            <FormField
-              label={transactionFormConfig.customerDetails.idProofNumber.label}
-              value={formData.idProofNumber || ""}
-              onChangeText={(text) =>
-                setFormData({ ...formData, idProofNumber: text })
-              }
-              required={
-                transactionFormConfig.customerDetails.idProofNumber.required
-              }
-              inputType={
-                transactionFormConfig.customerDetails.idProofNumber
-                  .type as TransactionFormConfigProp["type"]
-              }
-            />
-          </>
-        )}
+              <DropdownField
+                label={transactionFormConfig.customerDetails.idProofType.label}
+                options={IdProofTypes}
+                value={formData.idProofType || ""}
+                onValueChange={(value) =>
+                  setFormData({ ...formData, idProofType: value })
+                }
+                required={
+                  transactionFormConfig.customerDetails.idProofType.required
+                }
+              />
+              {formData.idProofType === "Other" && (
+                <FormField
+                  label="Other ID Proof Type"
+                  value={formData.otherIdProofType || ""}
+                  onChangeText={(text) =>
+                    setFormData({ ...formData, otherIdProofType: text })
+                  }
+                  required={true}
+                />
+              )}
 
-        {currentStep === 1 && (
-          <FormField
-            label={transactionFormConfig.customerDetails.customerName.label}
-            value={formData.customerName || ""}
-            onChangeText={(text) =>
-              setFormData({ ...formData, customerName: text })
-            }
-            required={
-              transactionFormConfig.customerDetails.customerName.required
-            }
-          />
-        )}
+              <FormField
+                label={transactionFormConfig.customerDetails.idProofNumber.label}
+                value={formData.idProofNumber || ""}
+                onChangeText={(text) =>
+                  setFormData({ ...formData, idProofNumber: text })
+                }
+                required={
+                  transactionFormConfig.customerDetails.idProofNumber.required
+                }
+                inputType={
+                  transactionFormConfig.customerDetails.idProofNumber
+                    .type as TransactionFormConfigProp["type"]
+                }
+              />
 
-        {/* Add other steps here */}
-      </View>
+              <ImageUpload
+                label="Customer Photo"
+                required={true}
+                images={formData.customerPhoto || []}
+                onImagesChange={(images) =>
+                  setFormData({ ...formData, customerPhoto: images })
+                }
+              />
+              <ImageUpload
+                label="ID Proof Front Photo"
+                required={true}
+                images={formData.idProofFront || []}
+                onImagesChange={(images) =>
+                  setFormData({ ...formData, idProofFront: images })
+                }
+              />
+              <ImageUpload
+                label="ID Proof Back Photo"
+                required={false}
+                images={formData.idProofBack || []}
+                onImagesChange={(images) =>
+                  setFormData({ ...formData, idProofBack: images })
+                }
+              />
+            </>
+          )}
+
+          {/* Add other steps here */}
+        </View>
+      </ScrollView>
+
+      {/* Navigation Buttons */}
       <View style={styles.buttonContainer}>
         {currentStep > 0 && (
           <TouchableOpacity onPress={handleBack} style={styles.backButton}>
@@ -151,8 +173,13 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.screenBackground,
     padding: 16,
   },
-  formContainer: {
+  scrollContainer: {
     flex: 1,
+  },
+  scrollContent: {
+    paddingBottom: 16,
+  },
+  formContainer: {
     marginTop: 16,
   },
   buttonContainer: {

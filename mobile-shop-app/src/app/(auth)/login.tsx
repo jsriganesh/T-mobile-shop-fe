@@ -9,8 +9,8 @@ import Constants from 'expo-constants';
 import { AppName } from '@/constants/common';
 
 export default function Login() {
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
+  const [username, setUsername] = useState('testuser');
+  const [password, setPassword] = useState('test123');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
