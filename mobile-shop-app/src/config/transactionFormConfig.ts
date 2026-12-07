@@ -15,10 +15,14 @@ export const transactionFormConfig = {
     mobileDetails: {
       mobileBrand: { label: 'Mobile Brand', required: true, visible: true },
       mobileModel: { label: 'Mobile Model', required: true, visible: true },
-      imei1: { label: 'IMEI 1', required: true, visible: true },
-      imei2: { label: 'IMEI 2', required: false, visible: true },
+      otherMobileModel: { label: 'Other Mobile Model', required: false, visible: true,type: 'text' },
+
+      imei1: { label: 'IMEI 1', required: true, visible: true,type: 'numeric' },
+      imei2: { label: 'IMEI 2', required: false, visible: true,type: 'numeric' },
       storageVariant: { label: 'Storage Variant', required: false, visible: true },
-      color: { label: 'Color', required: false, visible: true },
+      otherStorageVariant:{ label: 'Storage Variant', required: false, visible: true },
+      
+      // color: { label: 'Color', required: false, visible: true },
       mobileCondition: { label: 'Mobile Condition', required: true, visible: true },
     },
     devicePhotos: {
