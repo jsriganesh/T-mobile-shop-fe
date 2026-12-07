@@ -13,4 +13,5 @@ export const COLORS = {
     warning: '#D97706',
     white: '#FFFFFF',
     disableText: '#9CA3AF', // Added disable text color
+    purpul: '#7C3AED',
   };
