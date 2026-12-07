@@ -7,6 +7,7 @@ import { SPACING } from '@/constants/theme';
 import { Ionicons } from '@expo/vector-icons'; // Import Ionicons for the eye icon
 import Constants from 'expo-constants';
 import { AppName } from '@/constants/common';
+import Footer from '../components/footer/footer';
 
 export default function Dashboard() {
   
@@ -21,6 +22,7 @@ export default function Dashboard() {
         <Text style={styles.subtitle}>Manage your mobile transactions with ease.</Text>
       </View>
 
+<Footer/>
     </SafeAreaView>
   );
 }

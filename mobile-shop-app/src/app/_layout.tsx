@@ -22,13 +22,15 @@
 
 import { DarkTheme, DefaultTheme, ThemeProvider, Stack } from 'expo-router';
 import { useColorScheme } from 'react-native';
-
+import { Provider } from 'react-redux';
+import { store } from '../store/store';
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
 
   return (
+    <Provider store={store}>
     <ThemeProvider
       value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}
     >
@@ -39,5 +41,6 @@ export default function RootLayout() {
 
       <AnimatedSplashOverlay />
     </ThemeProvider>
+    </Provider>
   );
 }
